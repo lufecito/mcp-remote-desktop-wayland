@@ -62,7 +62,8 @@ Other protocols work the same way — swap `local` for `rdp`, `vnc`, `adb` or
 `playwright`, and pass the connection settings as environment variables:
 
 ```bash
-# RDP
+# RDP (needs Xvfb and FreeRDP: pacman -S xorg-server-xvfb freerdp,
+#      or apt install xvfb freerdp3-x11)
 remote-desktop-mcp mcp rdp \
   --host 10.0.0.10 --user ubuntu --password ubuntu
 
