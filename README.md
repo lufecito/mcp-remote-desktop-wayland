@@ -32,39 +32,80 @@ capture never reach Wayland-native windows.
 
 Force a backend with `REMOTE_DESKTOP_BACKEND=wayland|x11|auto` (default `auto`).
 
-## Quick Start
+## Install
 
-The easiest way to install this server is via the Gemini CLI:
+This fork is not on PyPI — `uvx remote-desktop-mcp` would install the upstream
+package **without** the Wayland backend. Install from this repository instead:
 
 ```bash
-# Local Desktop
-gemini mcp add remote-desktop uvx remote-desktop-mcp mcp local
-
-# Android (ADB)
-gemini mcp add remote-desktop-vnc uvx remote-desktop-mcp mcp adb
-
-# RDP
-gemini mcp add remote-desktop-rdp \
-    -e REMOTE_DESKTOP_RDP_HOST=10.134.179.153 \
-    -e REMOTE_DESKTOP_RDP_USER=ubuntu \
-    -e REMOTE_DESKTOP_RDP_PASSWORD=ubuntu \
-    uvx remote-desktop-mcp mcp rdp
-
-# VNC
-gemini mcp add remote-desktop-vnc \
-    -e REMOTE_DESKTOP_VNC_HOST=127.0.0.1:5900 \
-    -e REMOTE_DESKTOP_VNC_PASSWORD=password \
-    uvx remote-desktop-mcp mcp vnc
+uv tool install --from git+https://github.com/lufecito/mcp-remote-desktop-linux remote-desktop-mcp
 ```
 
-You can enable video record via adding `--record`, then check `.logs/session/` folder after the agent stopped.
+The `remote-desktop-mcp` executable then lands in `~/.local/bin`.
+
+## Quick Start
+
+Register the server with your MCP client.
 
 ```bash
-gemini mcp add remote-desktop-rdp \
-    -e REMOTE_DESKTOP_RDP_HOST=10.134.179.153 \
-    -e REMOTE_DESKTOP_RDP_USER=ubuntu \
-    -e REMOTE_DESKTOP_RDP_PASSWORD=ubuntu \
-    uvx remote-desktop-mcp mcp rdp --record
+# OpenCode (global)
+opencode mcp add remote-desktop --global -- remote-desktop-mcp mcp local
+
+# Claude Code
+claude mcp add remote-desktop -- remote-desktop-mcp mcp local
+
+# Gemini CLI
+gemini mcp add remote-desktop uvx --from git+https://github.com/lufecito/mcp-remote-desktop-linux remote-desktop-mcp mcp local
+```
+
+Other protocols work the same way — swap `local` for `rdp`, `vnc`, `adb` or
+`playwright`, and pass the connection settings as environment variables:
+
+```bash
+# RDP
+remote-desktop-mcp mcp rdp \
+  --host 10.0.0.10 --user ubuntu --password ubuntu
+
+# VNC
+REMOTE_DESKTOP_VNC_HOST=127.0.0.1:5900 \
+REMOTE_DESKTOP_VNC_PASSWORD=password \
+  remote-desktop-mcp mcp vnc
+
+# Android over ADB
+remote-desktop-mcp mcp adb --serial emulator-5554
+```
+
+Add `--record` to any of them to capture the session as video; files land in
+`.logs/sessions/<timestamp>_<protocol>/` next to where the server runs.
+
+### First start on Wayland
+
+The desktop asks for remote-control permission the first time. That dialog blocks
+the server's startup, so give your client a startup timeout well above 30 seconds
+— for OpenCode:
+
+```jsonc
+{
+  "mcp": {
+    "servers": {
+      "remote-desktop": {
+        "type": "local",
+        "command": ["remote-desktop-mcp", "mcp", "local"],
+        "timeout": { "startup": 600000 }
+      }
+    }
+  }
+}
+```
+
+After the grant is stored in `$XDG_STATE_HOME/remote-desktop-mcp/portal-restore-token`,
+later starts are immediate.
+
+## Development
+
+```bash
+uv sync
+uv run pytest          # unit tests for the coordinate, keysym and PNG helpers
 ```
 
 ## Credits

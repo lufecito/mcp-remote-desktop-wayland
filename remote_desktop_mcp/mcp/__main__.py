@@ -65,7 +65,12 @@ def mcp_local(
         ),
     ] = False,
 ):
-    """Start MCP server for the local desktop."""
+    """Start MCP server for the local desktop.
+
+    Wayland sessions go through xdg-desktop-portal (RemoteDesktop); X11 sessions
+    use mss/pyautogui. Set REMOTE_DESKTOP_BACKEND=wayland or x11 to override the
+    detection.
+    """
     logger.info('starting_local_mcp_server', display=display, record=record)
     session = LocalSession(display_num=display)
     set_session(session, record=record)

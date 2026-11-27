@@ -1,7 +1,7 @@
 [project]
 name = "remote-desktop-mcp"
 version = "0.1.14"
-description = "Add your description here"
+description = "MCP server for remote desktop control on Linux with a native Wayland backend"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -25,6 +25,10 @@ dependencies = [
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+
+[project.urls]
+Repository = "https://github.com/lufecito/mcp-remote-desktop-linux"
+Issues = "https://github.com/lufecito/mcp-remote-desktop-linux/issues"
 
 [project.scripts]
 remote-desktop-mcp = "remote_desktop_mcp.__main__:app"
