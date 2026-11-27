@@ -1,0 +1,63 @@
+[project]
+name = "remote-desktop-mcp"
+version = "0.1.14"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "browserbase>=1.5.0",
+    "fastmcp>=3.1.0",
+    "google-adk>=1.26.0",
+    "imageio>=2.37.3",
+    "imageio-ffmpeg>=0.6.0",
+    "mss>=10.1.0",
+    "numpy>=2.4.3",
+    "playwright>=1.58.0",
+    "pyautogui>=0.9.54",
+    "python-xlib>=0.33",
+    "rich>=14.3.3",
+    "structlog>=25.5.0",
+    "termcolor>=3.3.0",
+    "typer>=0.24.1",
+    "vncdotool>=1.2.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+remote-desktop-mcp = "remote_desktop_mcp.__main__:app"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.19.1",
+    "pytest>=9.0.2",
+    "types-pyautogui>=0.9.3.20241230",
+]
+
+[tool.bumpversion]
+parse = "(?P<major>\\d+)\\.(?P<minor>\\d+)\\.(?P<patch>\\d+)"
+serialize = ["{major}.{minor}.{patch}"]
+search = "{current_version}"
+replace = "{new_version}"
+regex = false
+ignore_missing_version = false
+ignore_missing_files = false
+tag = false
+sign_tags = false
+tag_name = "v{new_version}"
+tag_message = "Bump version: {current_version} → {new_version}"
+allow_dirty = false
+commit = false
+message = "Bump version: {current_version} → {new_version}"
+moveable_tags = []
+commit_args = ""
+setup_hooks = []
+pre_commit_hooks = []
+post_commit_hooks = []
+
+[tool.bump-my-version.files]
+"pyproject.toml" = [
+    'project.version'
+]
